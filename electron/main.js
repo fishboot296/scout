@@ -25,11 +25,8 @@ let serverInstance;
 
 // 获取资源路径
 function getResourcePath() {
-  if (isDev) {
-    return path.join(__dirname, '..');
-  }
-  // 打包后，资源在 app.asar 或 resources 目录
-  return process.resourcesPath;
+  // __dirname 在打包后会正确指向 app.asar 内的目录
+  return path.join(__dirname, '..');
 }
 
 function createWindow() {
